@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Design tokens: a grocery shelf-label palette. Ink green for structure, price-tag yellow for the one thing
+   that matters (the lowest price), tomato only for things that are unavailable or destructive. */
+@theme {
+  --color-paper: #f4f7f1;
+  --color-surface: #ffffff;
+  --color-ink: #12372a;
+  --color-ink-soft: #2c5545;
+  --color-muted: #5b6b61;
+  --color-line: #d8e0d3;
+  --color-tag: #ffd23f;
+  --color-tag-deep: #e5b400;
+  --color-leaf: #2f7d4f;
+  --color-leaf-soft: #e1f0e6;
+  --color-tomato: #cf4527;
+  --color-tomato-soft: #fbe6e0;
+  --color-sky-soft: #e3eef6;
+  --color-sky: #26618a;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { background: var(--color-paper); color: var(--color-ink); }
+body { font-family: var(--font-sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.02em; }
+:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; border-radius: 6px; }
+
+/* The signature element: a hang-tag with a punched hole, used only for the lowest price. */
+.price-tag {
+  position: relative;
+  background: var(--color-tag);
+  color: var(--color-ink);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  padding-left: 1.5rem;
+}
+.price-tag::before {
+  content: "";
+  position: absolute; left: 9px; top: 50%;
+  width: 6px; height: 6px; margin-top: -3px;
+  border-radius: 999px; background: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+@keyframes pulse-soft { 50% { opacity: .45; } }
+.skeleton { background: var(--color-line); border-radius: 8px; animation: pulse-soft 1.4s ease-in-out infinite; }
